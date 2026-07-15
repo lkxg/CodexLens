@@ -1,3 +1,38 @@
+# CodexLens
+
+CodexLens is an early Python scaffold for a Codex context-compression layer. It classifies repository files by edit relevance, keeps active files as text, renders background files as compressed syntax-highlighted images, and reports estimated token savings.
+
+## Quick start
+
+```bash
+PYTHONPATH=src python -m codexlens.cli . --active README.md --compression 4
+```
+
+If you have packaging dependencies available, you can also install the console script with `python -m pip install -e '.[dev]'` and then run `codexlens . --active README.md --compression 4`.
+
+By default, the CLI writes `.codexlens/manifest.json` with repo-relative file paths, rendered image pages, and a token-budget estimate. Use `--dry-run` to classify files and estimate savings without rendering images or writing a manifest. When Pillow is unavailable, CodexLens writes dependency-free PNG block previews so the core workflow still produces viewable PNG artifacts in minimal environments.
+
+The current codebase is intentionally small: core heuristics live in `src/codexlens`, while the MCP integration boundary is represented by `src/codexlens/server.py` for future expansion.
+
+
+
+## Preview
+
+Generate a local PNG preview with the command in `docs/demo-preview.md`; binary preview assets are intentionally not committed.
+
+## MCP usage
+
+Install the optional MCP extra and launch the server entrypoint:
+
+```bash
+python -m pip install -e '.[mcp]'
+codexlens-mcp
+```
+
+For source-tree execution without installation, run `PYTHONPATH=src python -m codexlens.server`.
+
+The MCP server exposes `codexlens_build_context`, which accepts a repository root, active paths, compression, maximum background file count, render toggle, and manifest path. It returns the same manifest payload used by the CLI, including `active_files`, `background_files`, `images`, and `budget`.
+
 ## Inspiration
 
 We came across a recent research paper, CodeOCR, which found something 
