@@ -71,3 +71,5 @@ languages, build a VS Code extension on top of the CLI core for
 non-terminal users, and explore adaptive rendering (auto-switching 
 between plain, bold, and syntax-highlighted rendering based on live 
 compression level) as suggested by the original research.
+
+Just DO It
