@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "codexlens"
+version = "0.1.0"
+description = "Context compression for Codex by rendering background code as images."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "CodexLens contributors" }]
+dependencies = [
+  "Pygments>=2.17",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.5",
+]
+mcp = [
+  "mcp>=1.0",
+]
+raster = [
+  "Pillow>=10.0",
+]
+
+[project.scripts]
+codexlens = "codexlens.cli:main"
+codexlens-mcp = "codexlens.server:main"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
